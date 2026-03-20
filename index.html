@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARSHALS Gents Salon — Luxury Barbershop Dubai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--accent:#8b6914;--bg:#0a0a0a;--card:#141414;--text:#e0e0e0;--muted:#888}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+        h1,h2,h3{font-family:'Playfair Display',serif}
+        nav{position:fixed;top:0;width:100%;z-index:100;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(139,105,20,0.15)}
+        nav .logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#fff;letter-spacing:4px}
+        nav .logo span{color:var(--accent)}
+        nav ul{list-style:none;display:flex;gap:2rem}
+        nav ul a{color:var(--muted);text-decoration:none;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;transition:color 0.3s}
+        nav ul a:hover{color:var(--accent)}
+        .menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+        .menu-toggle span{width:24px;height:2px;background:#fff}
+        .hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;background:url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1920&q=80') center/cover no-repeat}
+        .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,0.5),rgba(10,10,10,0.85))}
+        .hero-content{position:relative;z-index:1}
+        .hero h1{font-size:clamp(3rem,8vw,5.5rem);color:#fff;letter-spacing:6px;margin-bottom:1rem}
+        .hero p{font-size:1.1rem;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:2rem}
+        .hero .btn{display:inline-block;padding:1rem 3rem;border:1px solid var(--accent);color:var(--accent);text-decoration:none;text-transform:uppercase;letter-spacing:2px;font-size:0.85rem;transition:all 0.3s}
+        .hero .btn:hover{background:var(--accent);color:#fff}
+        section{padding:6rem 2rem;max-width:1200px;margin:0 auto}
+        .section-title{text-align:center;margin-bottom:4rem}
+        .section-title h2{font-size:2.5rem;color:#fff;margin-bottom:0.5rem}
+        .section-title .line{width:60px;height:2px;background:var(--accent);margin:1rem auto}
+        .section-title p{color:var(--muted);font-size:0.95rem}
+        .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+        .about-img{width:100%;height:400px;object-fit:cover;border-radius:4px}
+        .about-text h3{font-size:1.8rem;color:#fff;margin-bottom:1rem}
+        .about-text p{color:var(--muted);line-height:1.8;margin-bottom:1rem}
+        .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem}
+        .service-category{background:var(--card);padding:2.5rem;border-radius:4px;border:1px solid #1e1e1e}
+        .service-category h3{color:var(--accent);font-size:1.3rem;margin-bottom:1.5rem;letter-spacing:2px}
+        .service-item{display:flex;justify-content:space-between;padding:0.8rem 0;border-bottom:1px solid #1e1e1e}
+        .service-item:last-child{border-bottom:none}
+        .service-item .name{font-weight:500;color:#fff}
+        .service-item .desc{font-size:0.8rem;color:var(--muted);margin-top:0.2rem}
+        .service-item .price{color:var(--accent);font-weight:600;white-space:nowrap;margin-left:1rem}
+        .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+        .gallery-grid img{width:100%;height:300px;object-fit:cover;border-radius:4px;transition:transform 0.5s}
+        .gallery-grid img:hover{transform:scale(1.03)}
+        .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;text-align:center}
+        .contact-card{background:var(--card);padding:2.5rem;border-radius:4px;border:1px solid #1e1e1e}
+        .contact-card h3{color:var(--accent);font-size:1rem;letter-spacing:2px;margin-bottom:1rem;text-transform:uppercase}
+        .contact-card p{color:var(--muted);line-height:1.8}
+        footer{text-align:center;padding:3rem 2rem;border-top:1px solid #1a1a1a}
+        footer p{color:var(--muted);font-size:0.85rem}
+        footer a{color:var(--accent);text-decoration:none}
+        @media(max-width:768px){
+            nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(10,10,10,0.95);flex-direction:column;padding:2rem;gap:1.5rem}
+            nav ul.active{display:flex}.menu-toggle{display:flex}
+            .about-grid{grid-template-columns:1fr;gap:2rem}
+            .gallery-grid{grid-template-columns:1fr}
+            section{padding:4rem 1.5rem}
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">MARSHAL<span>S</span></div>
+        <button class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('active')"><span></span><span></span><span></span></button>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Luxury Gents Salon</p>
+            <h1>MARSHALS</h1>
+            <a href="#services" class="btn">Our Services</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-grid">
+            <img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?w=800&q=80" alt="MARSHALS salon" class="about-img">
+            <div class="about-text">
+                <h3>The Art of Distinction</h3>
+                <p>MARSHALS Gents Salon embodies the essence of masculine refinement. Our salon is a sanctuary where traditional barbering meets luxury grooming, delivering results that command respect and exude confidence.</p>
+                <p>With master barbers handpicked from the world's finest grooming establishments, MARSHALS sets the standard for men's grooming excellence in Dubai.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-title"><h2>Services</h2><div class="line"></div><p>Distinction in every detail</p></div>
+        <div class="services-grid">
+            <div class="service-category">
+                <h3>Haircuts</h3>
+                <div class="service-item"><div><div class="name">Executive Cut</div><div class="desc">Precision cut, wash, style</div></div><div class="price">AED 130</div></div>
+                <div class="service-item"><div><div class="name">Skin Fade</div><div class="desc">Zero fade with razor line-up</div></div><div class="price">AED 110</div></div>
+                <div class="service-item"><div><div class="name">Long Hair Styling</div><div class="desc">Cut, layers, blow-dry finish</div></div><div class="price">AED 150</div></div>
+                <div class="service-item"><div><div class="name">Hair Design</div><div class="desc">Custom patterns, razor art</div></div><div class="price">AED 180</div></div>
+            </div>
+            <div class="service-category">
+                <h3>Beard & Shave</h3>
+                <div class="service-item"><div><div class="name">Traditional Shave</div><div class="desc">Straight razor, hot towel ritual</div></div><div class="price">AED 110</div></div>
+                <div class="service-item"><div><div class="name">Beard Sculpting</div><div class="desc">Precision shaping, oil finish</div></div><div class="price">AED 80</div></div>
+                <div class="service-item"><div><div class="name">Beard Straightening</div><div class="desc">Keratin treatment, sleek finish</div></div><div class="price">AED 120</div></div>
+            </div>
+            <div class="service-category">
+                <h3>Premium Treatments</h3>
+                <div class="service-item"><div><div class="name">Gold Facial</div><div class="desc">24K gold mask, collagen boost</div></div><div class="price">AED 200</div></div>
+                <div class="service-item"><div><div class="name">Scalp Detox</div><div class="desc">Deep cleanse, exfoliate, nourish</div></div><div class="price">AED 120</div></div>
+                <div class="service-item"><div><div class="name">Hand & Nail Care</div><div class="desc">Manicure with hot wax treatment</div></div><div class="price">AED 90</div></div>
+                <div class="service-item"><div><div class="name">The Marshal Package</div><div class="desc">Cut, shave, facial, massage, nails</div></div><div class="price">AED 450</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-title"><h2>Gallery</h2><div class="line"></div></div>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" alt="Barbershop" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80" alt="Grooming" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80" alt="Styling" loading="lazy">
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title"><h2>Visit Us</h2><div class="line"></div></div>
+        <div class="contact-grid">
+            <div class="contact-card"><h3>Location</h3><p>Business Bay, Executive Towers<br>Dubai, UAE</p></div>
+            <div class="contact-card"><h3>Hours</h3><p>Mon – Sat: 09:00 – 22:00<br>Sunday: 10:00 – 20:00</p></div>
+            <div class="contact-card"><h3>Book Now</h3><p>+971 4 XXX XXXX<br>book@marshals-salon.com</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 MARSHALS Gents Salon. All rights reserved.</p>
+        <p style="margin-top:0.5rem;">Website by <a href="https://elfennir.com" target="_blank">elfennir.com</a></p>
+    </footer>
+</body>
+</html>
